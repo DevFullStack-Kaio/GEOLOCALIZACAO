@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Mapa com Geolocalização</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+        }
+        #map {
+            height: 80vh;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Minha localização no mapa 🌍</h1>
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+            (position) => {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+
+                // Cria o mapa
+                const map = L.map("map").setView([lat, lng], 15);
+
+                // Camada do OpenStreetMap
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                    attribution: "© OpenStreetMap contributors"
+                }).addTo(map);
+
+                // Marcador da posição do usuário
+                L.marker([lat, lng])
+                    .addTo(map)
+                    .bindPopup("📍 Você está aqui")
+                    .openPopup();
+            },
+            (error) => {
+                alert("Erro ao obter localização: " + error.message);
+            }
+        );
+    } else {
+        alert("Geolocalização não é suportada neste navegador.");
+    }
+</script>
+
+</body>
+</html>
